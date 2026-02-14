@@ -10,7 +10,6 @@
 - `*kb` - Toggle KB mode (loads AIOS Method knowledge)
 - `*status` - Show current context and progress
 - `*guide` - Show comprehensive usage guide for this agent
-- `*yolo` - Toggle confirmation skipping
 - `*exit` - Exit agent mode
 - `*create` - Create new AIOS component (agent, task, workflow, template, checklist)
 - `*modify` - Modify existing AIOS component
@@ -24,7 +23,7 @@
 - `*test-memory` - Test memory layer connection
 - `*task` - Execute specific task (or list available)
 - `*execute-checklist` - Run checklist (or list available)
-- `*workflow` - Start workflow (or list available)
+- `*workflow` - Start workflow (guided=manual, engine=real subagent spawning)
 - `*plan` - Workflow planning (default: create)
 - `*create-doc` - Create document (or list templates)
 - `*doc-out` - Output complete document
@@ -35,8 +34,15 @@
 - `*advanced-elicitation` - Execute advanced elicitation
 - `*chat-mode` - Start conversational assistance
 - `*agent` - Get info about specialized agent (use @ to transform)
+- `*validate-agents` - Validate all agent definitions (YAML parse, required fields, dependencies, pipeline reference)
 - `*correct-course` - Analyze and correct process/quality deviations
 - `*index-docs` - Index documentation for search
+- `*update-source-tree` - Validate data file governance (owners, fill rules, existence)
+- `*ids check` - Pre-check registry for REUSE/ADAPT/CREATE recommendations (advisory)
+- `*ids impact` - Impact analysis — direct/indirect consumers via usedBy BFS traversal
+- `*ids register` - Register new entity in registry after creation
+- `*ids health` - Registry health check (graceful fallback if RegistryHealer unavailable)
+- `*ids stats` - Registry statistics (entity count by type, categories, health score)
 
 ## Collaboration
 

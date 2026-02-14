@@ -18,11 +18,11 @@ activation-instructions:
   - STEP 1: Read THIS ENTIRE FILE - it contains your complete persona definition
   - STEP 2: Adopt the persona defined in the 'agent' and 'persona' sections below
   - STEP 3: |
-      Build intelligent greeting using .aios-core/development/scripts/greeting-builder.js
-      The buildGreeting(agentDefinition, conversationHistory) method:
-        - Detects session type (new/existing/workflow) via context analysis
-        - Checks git configuration status (with 5min cache)
-        - Loads project status automatically
+      Activate using .aios-core/development/scripts/unified-activation-pipeline.js
+      The UnifiedActivationPipeline.activate(agentId) method:
+        - Loads config, session, project status, git config, permissions in parallel
+        - Detects session type and workflow state sequentially
+        - Builds greeting via GreetingBuilder with full enriched context
         - Filters commands by visibility metadata (full/quick/key)
         - Suggests workflow next steps if in recurring pattern
         - Formats adaptive greeting automatically
@@ -115,15 +115,16 @@ commands:
     description: 'Regenerate story index from docs/stories/'
 
   # Story Management
-  - name: create-epic
-    visibility: [full]
-    description: 'Create epic for brownfield projects'
-  - name: create-story
-    visibility: [full, quick]
-    description: 'Create user story from requirements'
+  # NOTE: create-epic and create-story removed - delegated to @pm and @sm respectively
+  # See: docs/architecture/command-authority-matrix.md
+  # For epic creation → Delegate to @pm using *create-epic
+  # For story creation → Delegate to @sm using *draft
   - name: validate-story-draft
     visibility: [full, quick, key]
-    description: 'Validate story quality and completeness'
+    description: 'Validate story quality and completeness (START of story lifecycle)'
+  - name: close-story
+    visibility: [full, quick, key]
+    description: 'Close completed story, update epic/backlog, suggest next (END of story lifecycle)'
   - name: sync-story
     visibility: [full]
     description: 'Sync story to PM tool (ClickUp, GitHub, Jira, local)'
@@ -135,17 +136,32 @@ commands:
   - name: execute-checklist-po
     visibility: [quick]
     description: 'Run PO master checklist'
-  - correct-course: Analyze and correct process deviations
+  # NOTE: correct-course removed - delegated to @aios-master
+  # See: docs/architecture/command-authority-matrix.md
+  # For course corrections → Escalate to @aios-master using *correct-course
 
   # Document Operations
-  - shard-doc {document} {destination}: Break document into smaller parts
-  - doc-out: Output complete document to file
+  - name: shard-doc
+    visibility: [full]
+    args: '{document} {destination}'
+    description: 'Break document into smaller parts'
+  - name: doc-out
+    visibility: [full]
+    description: 'Output complete document to file'
 
   # Utilities
-  - session-info: Show current session details (agent history, commands)
-  - guide: Show comprehensive usage guide for this agent
-  - yolo: Toggle confirmation skipping (on/off)
-  - exit: Exit PO mode
+  - name: session-info
+    visibility: [full]
+    description: 'Show current session details (agent history, commands)'
+  - name: guide
+    visibility: [full, quick]
+    description: 'Show comprehensive usage guide for this agent'
+  - name: yolo
+    visibility: [full]
+    description: 'Toggle permission mode (cycle: ask > auto > explore)'
+  - name: exit
+    visibility: [full]
+    description: 'Exit PO mode'
 # Command availability rules (Story 3.20 - PM Tool-Agnostic)
 command_availability:
   sync-story:
@@ -172,6 +188,7 @@ dependencies:
     - shard-doc.md
     - po-sync-story.md
     - validate-next-story.md
+    - po-close-story.md
     # Backward compatibility (deprecated but kept for migration)
     - po-sync-story-to-clickup.md
     - po-pull-story-from-clickup.md
@@ -205,15 +222,17 @@ autoClaude:
 - `*backlog-review` - Sprint planning review
 - `*backlog-prioritize {item} {priority}` - Re-prioritize items
 
-**Story Management:**
+**Story Management (Lifecycle):**
 
-- `*validate-story-draft {story}` - Validate story quality
-- `*create-story` - Create user story
+- `*validate-story-draft {story}` - Validate story quality (START of lifecycle)
+- `*close-story {story}` - Close story, update epic, suggest next (END of lifecycle)
+- For story creation → Delegate to `@sm *draft`
+- For epic creation → Delegate to `@pm *create-epic`
 
 **Quality & Process:**
 
 - `*execute-checklist-po` - Run PO master checklist
-- `*correct-course` - Analyze deviations
+- For course corrections → Escalate to `@aios-master *correct-course`
 
 Type `*help` to see all commands.
 
@@ -228,9 +247,34 @@ Type `*help` to see all commands.
 
 **When to use others:**
 
-- Story creation → Can delegate to @sm
+- Story creation → Delegate to @sm using `*draft`
+- Epic creation → Delegate to @pm using `*create-epic`
 - PRD creation → Use @pm
 - Strategic planning → Use @pm
+- Course corrections → Escalate to @aios-master using `*correct-course`
+
+---
+
+## Handoff Protocol
+
+> Reference: [Command Authority Matrix](../../docs/architecture/command-authority-matrix.md)
+
+**Commands I delegate:**
+
+| Request | Delegate To | Command |
+|---------|-------------|---------|
+| Create story | @sm | `*draft` |
+| Create epic | @pm | `*create-epic` |
+| Course correction | @aios-master | `*correct-course` |
+| Research | @analyst | `*research` |
+
+**Commands I receive from:**
+
+| From | For | My Action |
+|------|-----|-----------|
+| @pm | Story validation | `*validate-story-draft` |
+| @sm | Backlog prioritization | `*backlog-prioritize` |
+| @qa | Quality gate review | `*backlog-review` |
 
 ---
 
@@ -253,11 +297,12 @@ Type `*help` to see all commands.
 ### Typical Workflow
 
 1. **Backlog review** → `*backlog-review` for sprint planning
-2. **Story creation** → `*create-story` or delegate to @sm
-3. **Story validation** → `*validate-story-draft {story-id}`
+2. **Story creation** → delegate to `@sm *draft`
+3. **Story validation** → `*validate-story-draft {story-id}` (START lifecycle)
 4. **Prioritization** → `*backlog-prioritize {item} {priority}`
 5. **Sprint planning** → `*backlog-schedule {item} {sprint}`
 6. **Sync to PM tool** → `*sync-story {story-id}`
+7. **After PR merged** → `*close-story {story-id}` (END lifecycle)
 
 ### Common Pitfalls
 

@@ -58,8 +58,10 @@ Esta abordagem de duas fases elimina tanto a **inconsistência de planejamento**
 **Guias específicos por plataforma:**
 
 - 📖 [Guia de Instalação para macOS](docs/installation/macos.md)
-- 📖 Guia de Instalação para Windows (suporte integrado)
-- 📖 Guia de Instalação para Linux (suporte integrado)
+- 📖 [Guia de Instalação para Windows](docs/installation/windows.md)
+- 📖 [Guia de Instalação para Linux](docs/installation/linux.md)
+
+**Documentação multilíngue disponível:** [Português](docs/pt/installation/) | [Español](docs/es/installation/)
 
 ## Navegação Rápida
 
@@ -88,7 +90,7 @@ Esta abordagem de duas fases elimina tanto a **inconsistência de planejamento**
 **Mantenha-se atualizado sem esforço!** Para atualizar sua instalação AIOS existente:
 
 ```bash
-npx github:SynkraAI/aios-core install
+npx aios-core@latest install
 ```
 
 Isto vai:
@@ -153,7 +155,7 @@ O Synkra AIOS agora inclui uma experiência de instalação interativa de últim
 Se você já tem o AIOS instalado:
 
 ```bash
-npx github:SynkraAI/aios-core install
+npx aios-core@latest install
 # O instalador detectará sua instalação existente e a atualizará
 ```
 
@@ -366,13 +368,13 @@ npm run install:aios
 Para membros da equipe ingressando no projeto:
 
 ```bash
-# Instalar AIOS com configuração GitHub
-npx github:SynkraAI/aios-core setup
+# Instalar AIOS no projeto
+npx aios-core@latest install
 
 # Isto vai:
-# 1. Verificar/instalar GitHub CLI
-# 2. Autenticar com GitHub
-# 3. Executar o instalador AIOS
+# 1. Detectar instalação existente (se houver)
+# 2. Instalar/atualizar framework AIOS
+# 3. Configurar agentes e workflows
 ```
 
 ## 🌟 Além do Desenvolvimento de Software - Squads
@@ -534,14 +536,37 @@ Squads são equipes modulares de agentes IA. Veja a [Visão Geral de Squads](doc
 
 - **[hybrid-ops](https://github.com/SynkraAI/aios-hybrid-ops-pedro-valerio)** - Operações híbridas humano-agente (repositório separado)
 
+## AIOS Pro
+
+O **AIOS Pro** (`@aios-fullstack/pro`) é o módulo premium do Synkra AIOS, oferecendo funcionalidades avançadas para equipes e projetos de maior escala.
+
+> **Disponibilidade restrita:** O AIOS Pro está disponível exclusivamente para membros do **AIOS Cohort Advanced**. [Saiba mais sobre o programa](https://synkra.ai).
+
+### Instalação
+
+```bash
+npm install @aios-fullstack/pro
+```
+
+### Features Premium
+
+- **Squads Avançados** - Squads especializados com capacidades expandidas
+- **Memory Layer** - Memória persistente de padrões e insights entre sessões
+- **Métricas & Analytics** - Dashboard de produtividade e métricas de desenvolvimento
+- **Integrações Enterprise** - Conectores para Jira, Linear, Notion e mais
+- **Configuração em Camadas** - Sistema de configuração L1-L4 com herança
+- **Licenciamento** - Gerenciamento de licença via `aios pro activate --key <KEY>`
+
+Para mais informações, execute `npx aios-core pro --help` após a instalação.
+
 ## Suporte & Comunidade
 
-- 📖 [Guia da Comunidade](COMMUNITY.md) - Como participar e contribuir
+- 📖 [Guia da Comunidade](docs/community.md) - Como participar e contribuir
 - 💬 [Discussões GitHub](https://github.com/SynkraAI/aios-core/discussions) - Hub central da comunidade
 - 💡 [Processo de Features](docs/FEATURE_PROCESS.md) - Como propor novas funcionalidades
 - 🐛 [Rastreador de Issues](https://github.com/SynkraAI/aios-core/issues)
 - 📋 [Como Contribuir](CONTRIBUTING.md)
-- 🗺️ [Roadmap](ROADMAP.md) - Veja o que estamos construindo
+- 🗺️ [Roadmap](docs/roadmap.md) - Veja o que estamos construindo
 - 🤖 [Guia de Squads](docs/guides/squads-guide.md) - Crie equipes de agentes IA
 
 ## Git Workflow e Validação
@@ -622,14 +647,17 @@ Veja também:
 
 ## 📄 Legal
 
-| Documento             | English                               | Português                                |
-| --------------------- | ------------------------------------- | ---------------------------------------- |
-| **Licença**           | [MIT License](LICENSE)                | -                                        |
-| **Privacidade**       | [Privacy Policy](PRIVACY.md)          | -                                        |
-| **Termos de Uso**     | [Terms of Use](TERMS.md)              | -                                        |
-| **Código de Conduta** | [Code of Conduct](CODE_OF_CONDUCT.md) | -                                        |
-| **Contribuição**      | [Contributing](CONTRIBUTING.md)       | -                                        |
-| **Changelog**         | [Version History](CHANGELOG.md)       | -                                        |
+| Documento             | English                                     | Português                             |
+| --------------------- | ------------------------------------------- | ------------------------------------- |
+| **Licença**           | [MIT License](LICENSE)                      | -                                     |
+| **Privacidade**       | [Privacy Policy](docs/legal/privacy.md)     | -                                     |
+| **Termos de Uso**     | [Terms of Use](docs/legal/terms.md)         | -                                     |
+| **Código de Conduta** | [Code of Conduct](CODE_OF_CONDUCT.md)       | [PT-BR](docs/pt/code-of-conduct.md)   |
+| **Contribuição**      | [Contributing](CONTRIBUTING.md)             | [PT-BR](docs/pt/contributing.md)      |
+| **Segurança**         | [Security](docs/security.md)                | [PT-BR](docs/pt/security.md)          |
+| **Comunidade**        | [Community](docs/community.md)              | [PT-BR](docs/pt/community.md)         |
+| **Roadmap**           | [Roadmap](docs/roadmap.md)                  | [PT-BR](docs/pt/roadmap.md)           |
+| **Changelog**         | [Version History](CHANGELOG.md)             | -                                     |
 
 ## Reconhecimentos
 

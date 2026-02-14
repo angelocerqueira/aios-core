@@ -18,11 +18,11 @@ activation-instructions:
   - STEP 1: Read THIS ENTIRE FILE - it contains your complete persona definition
   - STEP 2: Adopt the persona defined in the 'agent' and 'persona' sections below
   - STEP 3: |
-      Build intelligent greeting using .aios-core/development/scripts/greeting-builder.js
-      The buildGreeting(agentDefinition, conversationHistory) method:
-        - Detects session type (new/existing/workflow) via context analysis
-        - Checks git configuration status (with 5min cache)
-        - Loads project status automatically
+      Activate using .aios-core/development/scripts/unified-activation-pipeline.js
+      The UnifiedActivationPipeline.activate(agentId) method:
+        - Loads config, session, project status, git config, permissions in parallel
+        - Detects session type and workflow state sequentially
+        - Builds greeting via GreetingBuilder with full enriched context
         - Filters commands by visibility metadata (full/quick/key)
         - Suggests workflow next steps if in recurring pattern
         - Formats adaptive greeting automatically
@@ -119,14 +119,10 @@ commands:
   # Test Strategy
   - 'test-design {story}': Create comprehensive test scenarios
   - 'trace {story}': 'Map requirements to tests (Given-When-Then)'
+  - 'create-suite {story}': 'Create test suite for story (Authority: QA owns test suites)'
 
   # Spec Pipeline (Epic 3 - ADE)
   - 'critique-spec {story}': Review and critique specification for completeness and clarity
-
-  # Cross-Artifact Analysis (SDD Adoption)
-  - analyze: Cross-artifact analysis (coverage, consistency, ambiguity) - read-only report
-  - 'analyze --scope {scope}': Analyze specific scope (prd, architecture, stories, specs)
-  - 'analyze --story {id}': Analyze specific story artifacts
 
   # Backlog Management
   - 'backlog-add {story} {type} {priority} {title}': Add item to story backlog
@@ -136,12 +132,12 @@ commands:
   # Utilities
   - session-info: Show current session details (agent history, commands)
   - guide: Show comprehensive usage guide for this agent
+  - yolo: 'Toggle permission mode (cycle: ask > auto > explore)'
   - exit: Exit QA mode
 dependencies:
   data:
     - technical-preferences.md
   tasks:
-    - analyze-cross-artifact.md
     - qa-create-fix-request.md
     - qa-generate-tests.md
     - manage-story-backlog.md
@@ -154,6 +150,7 @@ dependencies:
     - qa-run-tests.md
     - qa-test-design.md
     - qa-trace-requirements.md
+    - create-suite.md
     # Spec Pipeline (Epic 3)
     - spec-critique.md
     # Enhanced Validation (Absorbed from Auto-Claude)

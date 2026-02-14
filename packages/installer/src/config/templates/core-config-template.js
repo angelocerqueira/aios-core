@@ -17,6 +17,7 @@ const yaml = require('js-yaml');
  * @param {Array<string>} [options.selectedIDEs] - Selected IDEs from Story 1.4
  * @param {Array<Object>} [options.mcpServers] - MCP server configurations from Story 1.5
  * @param {string} [options.aiosVersion] - AIOS version (default: 2.1.0)
+ * @param {string} [options.userProfile] - User profile from Story 10.2 (bob|advanced)
  * @returns {string} core-config.yaml content
  */
 function generateCoreConfig(options = {}) {
@@ -25,6 +26,7 @@ function generateCoreConfig(options = {}) {
     selectedIDEs = [],
     mcpServers = [],
     aiosVersion = '2.1.0',
+    userProfile = 'advanced', // Default for backward compatibility (Story 10.2)
   } = options;
 
   const config = {
@@ -37,6 +39,15 @@ function generateCoreConfig(options = {}) {
       installedAt: new Date().toISOString(),
       version: aiosVersion,
     },
+
+    // User Profile Configuration (Story 10.2 - Epic 10: User Profile System)
+    // PRD: AIOS v2.0 "Projeto Bob" - Seção 2
+    // Controls which interface mode is active for the user
+    // Options: bob (simplified) | advanced (full access)
+    user_profile: userProfile,
+
+    // Language: Delegated to Claude Code native settings.json (Story ACT-12)
+    // See: ~/.claude/settings.json → { "language": "portuguese" }
 
     // IDE Configuration (from Story 1.4)
     ide: {
@@ -107,7 +118,7 @@ function generateCoreConfig(options = {}) {
       enabled: true,
       heavySections: [
         'pvMindContext',
-        'expansionPacks',
+        'squads',
         'registry',
       ],
     },
@@ -135,7 +146,7 @@ function generateCoreConfig(options = {}) {
     scriptsLocation: '.aios-core/scripts',
     dataLocation: '.aios-core/data',
     elicitationLocation: '.aios-core/elicitation',
-    expansionPacksLocation: 'expansion-packs',
+    squadsLocation: 'squads',
     mindsLocation: 'outputs/minds',
 
     // Project Status Configuration
